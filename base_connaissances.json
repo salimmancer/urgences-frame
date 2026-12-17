@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "date_modification": "2026-12-16T11:13:14",
+  "frames": {
+    "Personne": {
+      "parent": null,
+      "slots": {
+        "nom": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "prenom": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "age": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "telephone": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "sexe": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "Accompagnant": {
+      "parent": "Personne",
+      "slots": {}
+    },
+    "Patient": {
+      "parent": "Personne",
+      "slots": {
+        "groupe_sanguin": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "symptome": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "accompagnant": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "Medecin": {
+      "parent": "Personne",
+      "slots": {
+        "matricule": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "specialite": {
+          "defaut": "Médecine d'urgence",
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "grade": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "disponibilite": {
+          "defaut": true,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "service_affectation": {
+          "defaut": "Urgences",
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "Infirmier": {
+      "parent": "Personne",
+      "slots": {
+        "matricule": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "grade": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "disponibilite": {
+          "defaut": true,
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "Infirmier_Accueil": {
+      "parent": "Infirmier",
+      "slots": {
+        "zone_accueil": {
+          "defaut": "Triage",
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "Infirmier_Specialise": {
+      "parent": "Infirmier",
+      "slots": {
+        "specialite": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "service_affectation": {
+          "defaut": "Urgences",
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "medecin_responsable": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "Symptome": {
+      "parent": null,
+      "slots": {
+        "nom": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "description": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "intensite": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "duree": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "date_apparition": {
+          "defaut": null,
+          "si_besoin": true,
+          "si_ajout": false
+        }
+      }
+    },
+    "Salle": {
+      "parent": null,
+      "slots": {
+        "numero": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "type_salle": {
+          "defaut": "Box d'examen",
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "capacite": {
+          "defaut": 1,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "disponibilite": {
+          "defaut": true,
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "Urgence": {
+      "parent": null,
+      "slots": {
+        "patient": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "medecin": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "infirmiers": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "salle": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "niveau_gravite": {
+          "defaut": 3,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "traitement": {
+          "defaut": "Examen clinique",
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "Urgence_Respiratoire": {
+      "parent": "Urgence",
+      "slots": {
+        "niveau_gravite": {
+          "defaut": 2,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "traitement": {
+          "defaut": "Oxygénothérapie + aérosol",
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "frequence_respiratoire": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "saturation_oxygene": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "difficulte_respiratoire": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "UrgenceCardiaque": {
+      "parent": "Urgence",
+      "slots": {
+        "niveau_gravite": {
+          "defaut": 1,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "traitement": {
+          "defaut": "Aspirine + surveillance scope",
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "frequence_cardiaque": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "tension_arterielle": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "douleur_thoracique": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    },
+    "UrgenceTraumatique": {
+      "parent": "Urgence",
+      "slots": {
+        "niveau_gravite": {
+          "defaut": 2,
+          "si_besoin": false,
+          "si_ajout": true
+        },
+        "traitement": {
+          "defaut": "Immobilisation + antalgiques",
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "type_traumatisme": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "localisation_blessure": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        },
+        "gravite_blessure": {
+          "defaut": null,
+          "si_besoin": false,
+          "si_ajout": false
+        }
+      }
+    }
+  },
+  "instances": [
+    {
+      "nom": "Accomp_Mansouri",
+      "frame": "Accompagnant",
+      "slots": {
+        "nom": "Mansouri",
+        "prenom": "Leila",
+        "age": 29,
+        "sexe": "F",
+        "telephone": "0661 98 76 54"
+      }
+    },
+    {
+      "nom": "Patient_Mansouri",
+      "frame": "Patient",
+      "slots": {
+        "nom": "Mansouri",
+        "prenom": "Ahmed",
+        "age": 58,
+        "sexe": "M",
+        "groupe_sanguin": "A+",
+        "symptome": [
+          {
+            "$ref": "Douleur_thoracique_1"
+          }
+        ],
+        "accompagnant": {
+          "$ref": "Accomp_Mansouri"
+        }
+      }
+    },
+    {
+      "nom": "Patient_1",
+      "frame": "Patient",
+      "slots": {
+        "nom": "jjjjjjjjjjj",
+        "prenom": "iiiiiiiii",
+        "age": 14,
+        "telephone": "087654RTY78",
+        "sexe": "H",
+        "groupe_sanguin": "0",
+        "accompagnant": {
+          "$ref": "Accomp_Mansouri"
+        }
+      }
+    },
+    {
+      "nom": "Dr_Benali",
+      "frame": "Medecin",
+      "slots": {
+        "nom": "Benali",
+        "prenom": "Karim",
+        "age": 45,
+        "sexe": "M",
+        "telephone": "0550 12 34 56",
+        "matricule": "M-1024",
+        "specialite": "Cardiologie",
+        "grade": "Praticien hospitalier"
+      }
+    },
+    {
+      "nom": "Inf_Rahmani",
+      "frame": "Infirmier_Accueil",
+      "slots": {
+        "nom": "Rahmani",
+        "prenom": "Sara",
+        "age": 28,
+        "sexe": "F",
+        "matricule": "I-2201",
+        "grade": "Infirmière",
+        "zone_accueil": "Triage"
+      }
+    },
+    {
+      "nom": "Inf_Saidi",
+      "frame": "Infirmier_Specialise",
+      "slots": {
+        "nom": "Saidi",
+        "prenom": "Amina",
+        "age": 32,
+        "sexe": "F",
+        "matricule": "I-2310",
+        "grade": "Infirmière principale",
+        "specialite": "Cardiologie",
+        "medecin_responsable": {
+          "$ref": "Dr_Benali"
+        }
+      }
+    },
+    {
+      "nom": "Douleur_thoracique_1",
+      "frame": "Symptome",
+      "slots": {
+        "nom": "Douleur thoracique",
+        "description": "Douleur serrante irradiant vers le bras gauche",
+        "intensite": 8,
+        "duree": "30 min"
+      }
+    },
+    {
+      "nom": "Salle_1",
+      "frame": "Salle",
+      "slots": {
+        "numero": 1,
+        "type_salle": "Déchocage",
+        "capacite": 2
+      }
+    },
+    {
+      "nom": "Salle_3",
+      "frame": "Salle",
+      "slots": {
+        "numero": 3
+      }
+    },
+    {
+      "nom": "Urgence_1",
+      "frame": "UrgenceCardiaque",
+      "slots": {
+        "patient": {
+          "$ref": "Patient_Mansouri"
+        },
+        "medecin": {
+          "$ref": "Dr_Benali"
+        },
+        "infirmiers": [
+          {
+            "$ref": "Inf_Saidi"
+          },
+          {
+            "$ref": "Inf_Rahmani"
+          }
+        ],
+        "salle": {
+          "$ref": "Salle_1"
+        },
+        "frequence_cardiaque": 118,
+        "tension_arterielle": "160/95",
+        "douleur_thoracique": true
+      }
+    }
+  ]
+}

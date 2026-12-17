@@ -3,11 +3,14 @@ accueil.py
 Interface principale (page d'accueil) + visualisation et gestion des frames.
 """
 
+from datetime import datetime
 import tkinter as tk
 from tkinter import ttk, messagebox
 
+import Baseconnaissances as base
 import frames as fr
 import theme as th
+from reseau import PageReseau
 
 
 # ---------------------------------------------------------------------------
@@ -17,7 +20,7 @@ import theme as th
 class Accueil(tk.Frame):
     def __init__(self, master):
         super().__init__(master, bg=th.BG)
-        self.instances = fr.creer_exemples()
+        self.instances = base.initialiser()
         self.page = None
         self._construire()
 
@@ -43,7 +46,7 @@ class Accueil(tk.Frame):
             ("🗂", "Frames", "Explorer la hiérarchie, créer et modifier des instances.",
              self.ouvrir_frames, th.PRIMAIRE),
             ("🕸", "Réseau sémantique", "Visualiser les relations entre les concepts.",
-             self.bientot, "#2563eb"),
+             self.ouvrir_reseau, "#2563eb"),
             ("📜", "Scripts", "Dérouler le scénario d'une prise en charge.",
              self.bientot, "#7c3aed"),
         ]
@@ -65,6 +68,11 @@ class Accueil(tk.Frame):
     def ouvrir_frames(self):
         self.pack_forget()
         self.page = PageFrames(self.master, retour=self.revenir)
+        self.page.pack(fill="both", expand=True)
+
+    def ouvrir_reseau(self):
+        self.pack_forget()
+        self.page = PageReseau(self.master, retour=self.revenir)
         self.page.pack(fill="both", expand=True)
 
     def revenir(self):
@@ -105,6 +113,9 @@ class PageFrames(tk.Frame):
                    cursor="hand2").pack(side="left", padx=8)
         ttk.Button(barre, text="🗑  Supprimer", style="Danger.TButton",
                    command=self.supprimer, cursor="hand2").pack(side="left")
+        self.statut = tk.Label(barre, text=f"💾  Base : {base.CHEMIN}", font=th.police(9),
+                               bg=th.BG, fg=th.TEXTE_DOUX)
+        self.statut.pack(side="left", padx=16)
         ttk.Label(barre, text="▣ frame générique    ◆ instance", style="Doux.TLabel") \
             .pack(side="right")
 
@@ -241,6 +252,19 @@ class PageFrames(tk.Frame):
                               tags=(fond, self._tag_origine(origine)))
 
     # --- actions -------------------------------------------------------------
+    def sauver(self):
+        """Écrit la base de connaissances (JSON) après chaque changement."""
+        try:
+            base.sauvegarder()
+            self.statut.config(
+                text=f"💾  Enregistré à {datetime.now():%H:%M:%S}  ·  {base.CHEMIN}",
+                fg=th.SUCCES)
+        except Exception as e:   # on affiche toute erreur au lieu de l'avaler
+            self.statut.config(text="⚠  Sauvegarde impossible", fg=th.DANGER)
+            messagebox.showerror("Base de connaissances",
+                                 f"L'instance n'a pas pu être enregistrée dans\n{base.CHEMIN}\n\n{e}",
+                                 parent=self.winfo_toplevel())
+
     def ajouter(self):
         frame = self.frame_selectionnee()
         if frame is None or frame.est_instance:
@@ -267,6 +291,7 @@ class PageFrames(tk.Frame):
         if messagebox.askyesno("Supprimer", f"Supprimer l'instance {frame.nom} ?",
                                parent=self.winfo_toplevel()):
             frame.supprimer()
+            self.sauver()
             self.rafraichir()
 
 
@@ -545,6 +570,7 @@ class FormulaireInstance(tk.Toplevel):
             return
 
         page = self.fenetre_frames
+        page.sauver()
         self.destroy()
         page.rafraichir(a_selectionner=inst)
         page._afficher_slots()
